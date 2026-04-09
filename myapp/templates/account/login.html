@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Login | Welcome Back</title>
+    <style>
+        body {
+            background: radial-gradient(circle at bottom right, #1a1a2e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        .glass-container {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 100%;
+        }
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+        }
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-color: #10b981;
+            box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.25);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #059669, #0d9488);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #10b981, #14b8a6);
+            transform: translateY(-2px);
+            color: white;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container" id="loginCard">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-gradient">Welcome Back</h2>
+            <p class="text-secondary small">Enter your credentials to access your account</p>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" id="username" placeholder="johndoe" required>
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex justify-content-between">
+                    <label for="password" class="form-label">Password</label>
+                    <a href="#" class="text-decoration-none small text-success">Forgot?</a>
+                </div>
+                <input type="password" name="password" class="form-control" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input bg-transparent border-secondary" id="remember">
+                <label class="form-check-label text-secondary" for="remember">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn btn-gradient w-100 shadow-lg">
+                Sign In
+            </button>
+        </form>
+
+        <p class="mt-5 text-center small text-secondary">
+            Don't have an account? 
+            <a href="{% url 'register' %}" class="text-success fw-bold text-decoration-none">Register here</a>
+        </p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Entrance animation
+        gsap.from("#loginCard", {
+            duration: 1.2,
+            opacity: 0,
+            scale: 0.9,
+            y: 20,
+            ease: "expo.out"
+        });
+
+        // Interactive tilt
+        const card = document.getElementById('loginCard');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 60;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 60;
+            gsap.to(card, {
+                rotationY: xAxis,
+                rotationX: yAxis,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
